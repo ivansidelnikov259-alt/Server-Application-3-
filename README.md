@@ -44,7 +44,7 @@ StatusDescription : Created
 Content           : {"message":"New user created"}
 ```
 
-![Регистрация пользователя](Scren-01.png)
+![Регистрация пользователя](src/Scren-01.png)
 
 ---
 
@@ -66,7 +66,7 @@ StatusDescription : OK
 Content           : {"message":"Welcome, user1!"}
 ```
 
-**  Скриншот:** `https://screenshots/2_get_login.png`
+![GET логин с Basic Auth](src/Scren-02.png)
 
 ---
 
@@ -86,8 +86,7 @@ Write-Host "Token: $token"
 Token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyMSIsImV4cCI6MTc3NjA2MjgyOCwiaWF0IjoxNzc2MDYxMDI4fQ.k1pyZ1_WL-W6d8J8k1nohP4Th42QM79woCpxi_-CRwU
 ```
 
-**  Скриншот:** `https://screenshots/3_post_login_jwt.png`
-
+![POST логин с получением JWT токена](src/Scren-03.png)
 ---
 
 ### 4️. Доступ к защищенному ресурсу (Задание 6.4)
@@ -106,8 +105,7 @@ StatusDescription : OK
 Content           : {"message":"Access granted"}
 ```
 
-**  Скриншот:** `https://screenshots/4_protected_resource.png`
-
+![Доступ к защищенному ресурсу](src/Scren-04.png)
 ---
 
 ### 5️. Создание Todo (Задание 8.2)
@@ -126,7 +124,7 @@ StatusDescription : Created
 Content           : {"id":1,"title":"Buy milk","description":"Get 2 liters","completed":false}
 ```
 
-**  Скриншот:** `https://screenshots/5_create_todo.png`
+![Создание Todo](src/Scren-05.png)
 
 ---
 
@@ -146,7 +144,7 @@ StatusDescription : OK
 Content           : {"id":1,"title":"Buy milk","description":"Get 2 liters","completed":false}
 ```
 
-**  Скриншот:** `https://screenshots/6_get_todo.png`
+![Получение Todo по ID](src/Scren-06.png)
 
 ---
 
@@ -169,7 +167,8 @@ StatusDescription : OK
 Content           : {"id":1,"title":"Buy eggs","description":"Get 12 eggs","completed":true}
 ```
 
-**  Скриншот:** `https://screenshots/7_update_todo.png`
+![Обновление Todo](src/Scren-07.png)
+
 
 ---
 
@@ -189,7 +188,7 @@ StatusDescription : OK
 Content           : {"message":"Todo deleted successfully"}
 ```
 
-**  Скриншот:** `https://screenshots/8_delete_todo.png`
+![Удаление Todo](src/Scren-08.png)
 
 ---
 
@@ -202,7 +201,7 @@ $response = Invoke-WebRequest -Uri "http://localhost:8000/login" -Method POST -C
 $adminToken = ($response.Content | ConvertFrom-Json).access_token
 ```
 
-**  Скриншот:** `https://screenshots/9_admin_login.png`
+![Логин как Admin](src/Scren-09.png)
 
 ---
 
@@ -222,7 +221,7 @@ StatusDescription : OK
 Content           : {"message":"Welcome admin admin! You have full access."}
 ```
 
-**  Скриншот:** `https://screenshots/10_admin_resource.png`
+![Доступ к Admin ресурсу](src/Scren-10.png)
 
 ---
 
@@ -242,7 +241,7 @@ StatusDescription : Created
 Content           : {"message":"User registered successfully!"}
 ```
 
-**  Скриншот:** `https://screenshots/11_sqlite_register.png`
+![Регистрация в SQLite](src/Scren-11.png)
 
 ---
 
@@ -264,7 +263,7 @@ Invoke-WebRequest -Uri "http://localhost:8000/login" -Headers @{Authorization = 
 Invoke-WebRequest : {"detail":"Invalid credentials"}
 ```
 
-**  Скриншот:** `https://screenshots/12_wrong_password.png`
+![Неверный пароль (Basic Auth) - ошибка 401](src/Scren-12.png)
 
 ---
 
@@ -282,7 +281,7 @@ Invoke-WebRequest -Uri "http://localhost:8000/login" -Method POST -ContentType "
 Invoke-WebRequest : {"detail":"User not found"}
 ```
 
-**  Скриншот:** `https://screenshots/13_user_not_found.png`
+![Несуществующий пользователь (JWT) - ошибка 404](src/Scren-13.png)
 
 ---
 
@@ -302,7 +301,7 @@ Invoke-WebRequest -Uri "http://localhost:8000/admin/resource" -Headers @{Authori
 Invoke-WebRequest : {"detail":"Access denied. Required roles: ['admin'], your role: user"}
 ```
 
-**  Скриншот:** `https://screenshots/14_access_denied.png`
+![Доступ без прав (403 Forbidden)](src/Scren-14.png)
 
 ---
 
@@ -323,7 +322,7 @@ Invoke-WebRequest -Uri
 Invoke-WebRequest : {"detail":"Todo not found"}
 ```
 
-**  Скриншот:** `https://screenshots/15_todo_not_found.png`
+![Несуществующий Todo - ошибка 404](src/Scren-15.png)
 
 ---
 
